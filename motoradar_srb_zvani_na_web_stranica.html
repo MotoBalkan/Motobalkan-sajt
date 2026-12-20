@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="sr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoRadar SRB – Sve za motocikliste u Srbiji na jednom mestu</title>
+  <meta name="description" content="MotoRadar SRB: moto skupovi, moto žurke, moto susreti, vesti, evropske vožnje, imenik moto klubova i moto šlep službi na jednom mestu." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            moto: {
+              bg: '#0F1115',
+              nav: '#14171D',
+              card: '#1A1D24',
+              orange: '#FF5722',
+              orangeHover: '#F4511E',
+              gold: '#FFC107',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0F1115;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Subtle radial glow for hero background */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(255, 87, 34, 0.16) 0%, rgba(15, 17, 21, 0) 60%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-moto-orange selection:text-white">
+
+  <!-- 1) Navigacija -->
+  <header class="sticky top-0 z-50 w-full border-b border-white/10 bg-moto-nav/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-moto-orange text-white shadow-lg shadow-moto-orange/30">
+          <!-- Motorcycle / Radar Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v3" />
+            <path d="M12 18v3" />
+            <path d="M3 12h3" />
+            <path d="M18 12h3" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </span>
+        <span>MotoRadar <span class="text-moto-orange">SRB</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden items-center gap-8 text-sm font-medium text-gray-300 md:flex">
+        <a href="#funkcije" class="transition hover:text-white">Funkcije</a>
+        <a href="#pro" class="transition hover:text-moto-gold">PRO Paket</a>
+        <a href="#privacy" class="transition hover:text-white">Politika privatnosti</a>
+        <a href="#kontakt" class="transition hover:text-white">Kontakt</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" type="button" aria-label="Otvori meni" class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-moto-card p-2.5 text-gray-200 transition hover:border-moto-orange hover:text-white md:hidden">
+        <svg id="menuIconOpen" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-moto-nav px-4 pb-5 pt-3 md:hidden">
+      <div class="flex flex-col space-y-2 text-sm font-medium text-gray-200">
+        <a href="#funkcije" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-white">Funkcije</a>
+        <a href="#pro" class="mobile-link rounded-xl px-3 py-2.5 text-moto-gold hover:bg-white/5">PRO Paket</a>
+        <a href="#privacy" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-white">Politika privatnosti</a>
+        <a href="#kontakt" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-white">Kontakt</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2) Hero Sekcija -->
+    <section class="hero-glow relative overflow-hidden px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8 lg:pb-28">
+      <div class="mx-auto max-w-4xl text-center">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-moto-gold/30 bg-moto-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-moto-gold">
+          <span class="h-2 w-2 rounded-full bg-moto-gold animate-pulse"></span>
+          Zvanična Android aplikacija • motobalkan.pro
+        </div>
+
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-tight">
+          MotoRadar SRB – Sve za motocikliste u Srbiji na jednom mestu
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-gray-300 sm:text-lg">
+          Prati <strong class="text-white">moto skupove</strong>, <strong class="text-white">moto žurke</strong>, moto susrete, vesti, evropske vožnje, kompletan imenik moto klubova i kontakte moto šlep službi — brzo, pregledno i uvek pri ruci.
+        </p>
+
+        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <button type="button" id="playSoonBtn" class="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-moto-orange px-7 py-4 text-base font-bold text-white shadow-lg shadow-moto-orange/25 transition hover:bg-moto-orangeHover sm:w-auto">
+            <!-- Google Play SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z" />
+            </svg>
+            Uskoro na Google Play
+          </button>
+
+          <a href="#privacy" class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-moto-card px-7 py-4 text-base font-semibold text-gray-200 transition hover:border-white/30 hover:text-white sm:w-auto">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-moto-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            Politika privatnosti
+          </a>
+        </div>
+
+        <!-- Inline notification box (replaces alert) -->
+        <div id="playNotice" class="mx-auto mt-6 hidden max-w-md rounded-2xl border border-moto-orange/40 bg-moto-card px-4 py-3 text-sm text-gray-200 shadow-lg">
+          Aplikacija <strong class="text-white">MotoRadar SRB</strong> (<span class="text-moto-gold">pro.motoradar</span>) je u završnoj fazi objave za Google Play Store.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Sekcija Funkcije -->
+    <section id="funkcije" class="border-t border-white/5 bg-moto-nav/40 px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-6xl">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="text-2xl font-extrabold text-white sm:text-4xl">Glavne funkcije aplikacije</h2>
+          <p class="mt-3 text-sm text-gray-400 sm:text-base">Sve ključne informacije za bezbednu i dobro organizovanu sezonu na dva točka.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Kartica 1 -->
+          <div class="rounded-2xl border border-white/10 bg-moto-card p-6 transition hover:-translate-y-1 hover:border-moto-orange/50">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-moto-orange/15 text-moto-orange">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Kalendar moto skupova i žurki</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">
+              Ažuran pregled svih moto susreta, žurki, otvaranja i zatvaranja sezone širom Srbije i regiona po datumu i gradu.
+            </p>
+          </div>
+
+          <!-- Kartica 2 -->
+          <div class="rounded-2xl border border-white/10 bg-moto-card p-6 transition hover:-translate-y-1 hover:border-moto-orange/50">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-moto-gold/15 text-moto-gold">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Interaktivna mapa i klubovi u Srbiji</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">
+              Pronađi najbliža dešavanja i pretraži imenik moto klubova u Srbiji sa osnovnim informacijama i kontaktima.
+            </p>
+          </div>
+
+          <!-- Kartica 3 -->
+          <div class="rounded-2xl border border-white/10 bg-moto-card p-6 transition hover:-translate-y-1 hover:border-moto-orange/50">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-moto-orange/15 text-moto-orange">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Vesti i upozorenja na putu</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">
+              Najnovije moto vesti, evropske vožnje i važna obaveštenja i upozorenja za bezbedniju vožnju na otvorenom putu.
+            </p>
+          </div>
+
+          <!-- Kartica 4 -->
+          <div class="rounded-2xl border border-white/10 bg-moto-card p-6 transition hover:-translate-y-1 hover:border-moto-orange/50">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-moto-gold/15 text-moto-gold">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Moto šlep i pomoć na putu</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">
+              Brzi kontakti pouzdanih moto šlep službi dostupni jednim klikom za direktan poziv kada ti je pomoć najpotrebnija.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Sekcija PRO Paket -->
+    <section id="pro" class="px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl">
+        <div class="relative overflow-hidden rounded-3xl border border-moto-gold/30 bg-gradient-to-br from-moto-card via-moto-nav to-moto-card p-8 shadow-2xl sm:p-12">
+          <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+            <div class="max-w-xl">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-moto-gold px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-black">
+                ★ PRO Paket
+              </span>
+              <h2 class="mt-4 text-2xl font-extrabold text-white sm:text-3xl">Otključaj puni potencijal MotoRadar SRB aplikacije</h2>
+              <p class="mt-3 text-sm leading-relaxed text-gray-300 sm:text-base">
+                Podrži razvoj aplikacije i koristi napredne funkcije bez ograničenja. Sve pretplate se obrađuju sigurno putem <strong class="text-white">Google Play</strong> sistema naplate uz upravljanje preko <strong class="text-white">RevenueCat</strong> platforme.
+              </p>
+
+              <ul class="mt-6 space-y-2.5 text-sm text-gray-200">
+                <li class="flex items-center gap-2.5">
+                  <span class="flex h-5 w-5 items-center justify-center rounded-full bg-moto-gold/20 text-xs font-bold text-moto-gold">✓</span>
+                  Kompletan pristup evropskim vožnjama i dodatnim informacijama
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="flex h-5 w-5 items-center justify-center rounded-full bg-moto-gold/20 text-xs font-bold text-moto-gold">✓</span>
+                  Mogućnost vraćanja kupovine (<em>Restore Purchases</em>) na novom telefonu
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="flex h-5 w-5 items-center justify-center rounded-full bg-moto-gold/20 text-xs font-bold text-moto-gold">✓</span>
+                  Jednostavno otkazivanje u bilo kom trenutku kroz Google Play Store
+                </li>
+              </ul>
+            </div>
+
+            <div class="w-full rounded-2xl border border-white/10 bg-moto-bg/80 p-6 text-center md:w-64">
+              <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Bezbedno plaćanje</p>
+              <p class="mt-2 text-lg font-extrabold text-moto-gold">Google Play</p>
+              <p class="mt-1 text-xs text-gray-400">Upravljanje pretplatom preko RevenueCat SDK</p>
+              <a href="#kontakt" class="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-moto-gold px-4 py-3 text-sm font-bold text-black transition hover:brightness-110">
+                Saznaj više
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) Jasno odvojena sekcija Politika privatnosti (#privacy) za Google Play Console -->
+    <section id="privacy" class="border-t border-white/10 bg-moto-nav px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl">
+        <div class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-moto-orange">Google Play Compliance</span>
+            <h2 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">Politika privatnosti (Privacy Policy)</h2>
+          </div>
+          <span class="text-xs text-gray-400">Poslednje ažuriranje: decembar 2026.</span>
+        </div>
+
+        <div class="space-y-6 rounded-3xl border border-white/10 bg-moto-card p-6 text-sm leading-relaxed text-gray-300 sm:p-10 sm:text-base">
+          <p>
+            Aplikacija <strong class="text-white">MotoRadar SRB</strong> (paket: <code class="rounded bg-white/10 px-1.5 py-0.5 text-moto-gold">pro.motoradar</code>, domen: <strong class="text-white">motobalkan.pro</strong>) poštuje privatnost svojih korisnika. Ova politika privatnosti objašnjava koje podatke aplikacija koristi, u koju svrhu i na koji način su zaštićeni.
+          </p>
+
+          <div>
+            <h3 class="text-base font-bold text-white sm:text-lg">1. Firebase Firestore (događaji i sadržaj)</h3>
+            <p class="mt-1.5">
+              Za prikaz kalendara moto skupova, žurki, vesti, upozorenja, imenika moto klubova i moto šlep službi, aplikacija koristi servis <strong class="text-white">Google Firebase Firestore</strong>. Ukoliko korisnik dobrovoljno pošalje prijavu novog moto događaja ili kluba, uneti podaci (naziv kluba, događaja, grad, datum, kontakt telefon i opis) prosleđuju se administratoru radi provere pre javne objave.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-bold text-white sm:text-lg">2. Lokacija uređaja</h3>
+            <p class="mt-1.5">
+              Aplikacija može zatražiti pristup lokaciji uređaja isključivo kako bi prikazala <strong class="text-white">najbliža dešavanja</strong> i olakšala pretragu sadržaja u blizini korisnika. Podaci o lokaciji se koriste samo u realnom vremenu za funkcionisanje aplikacije i ne dele se sa trećim licima u marketinške svrhe.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-bold text-white sm:text-lg">3. RevenueCat i obrada PRO pretplata</h3>
+            <p class="mt-1.5">
+              Kupovine unutar aplikacije i upravljanje <strong class="text-white">PRO pretplatama</strong> obrađuju se isključivo putem <strong class="text-white">Google Play Billing</strong> sistema i servisa <strong class="text-white">RevenueCat</strong>. Aplikacija MotoRadar SRB nema pristup brojevima platnih kartica niti čuva osetljive finansijske podatke korisnika. RevenueCat obrađuje anonimizovane identifikatore kupovine radi potvrde statusa pretplate i funkcije vraćanja kupovine (<em>Restore Purchases</em>).
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-bold text-white sm:text-lg">4. Bez prodaje ličnih podataka</h3>
+            <p class="mt-1.5">
+              MotoRadar SRB <strong class="text-white">ne prodaje, ne iznajmljuje i ne ustupa lične podatke korisnika</strong> trećim licima.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-moto-orange/30 bg-moto-bg/70 p-5">
+            <h3 class="text-base font-bold text-white">5. Kontakt podrške i brisanje podataka</h3>
+            <p class="mt-1.5 text-sm text-gray-300">
+              Za sva pitanja u vezi sa privatnošću, ispravkom ili zahtevom za brisanje prijavljenih podataka, možete nas kontaktirati putem email adrese:
+            </p>
+            <a href="mailto:support@motobalkan.pro" class="mt-2 inline-flex items-center gap-2 font-bold text-moto-gold hover:underline">
+              support@motobalkan.pro
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt sekcija -->
+    <section id="kontakt" class="border-t border-white/5 px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl text-center">
+        <h2 class="text-2xl font-extrabold text-white sm:text-3xl">Kontakt i podrška</h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm text-gray-400 sm:text-base">
+          Imate predlog za novi moto skup, klub, šlep službu ili pitanje u vezi sa aplikacijom? Pišite nam direktno.
+        </p>
+
+        <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="mailto:support@motobalkan.pro" class="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-moto-card px-6 py-3.5 text-sm font-semibold text-white transition hover:border-moto-orange">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-moto-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            support@motobalkan.pro
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6) Footer -->
+  <footer class="border-t border-white/10 bg-moto-nav px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center text-sm text-gray-400 sm:flex-row sm:text-left">
+      <p>© 2026 MotoRadar SRB / Dejan Stojanović. Sva prava zadržana.</p>
+      <div class="flex items-center gap-5">
+        <a href="#privacy" class="transition hover:text-white">Politika privatnosti</a>
+        <a href="https://motobalkan.pro" class="font-semibold text-moto-gold transition hover:underline">motobalkan.pro</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal JavaScript for mobile menu & Google Play button notice -->
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    const playSoonBtn = document.getElementById('playSoonBtn');
+    const playNotice = document.getElementById('playNotice');
+
+    playSoonBtn.addEventListener('click', () => {
+      playNotice.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
